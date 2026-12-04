@@ -1,6 +1,6 @@
 # CLAUDE.md, Rah's Job Search, Both Agents Rule Book
 
-Last restructured 16 August 2026 to reflect the split between the Cowork drafting agent and the OpenClaw submission agent, and to narrow OpenClaw's scope to platform-native listings only. Both agents read this file at run start. Each agent obeys only its own section plus the shared invariants. Neither agent may touch the other's territory. Historical dated rules referenced by past digests remain binding.
+Last restructured 4 December 2026 to retire the OpenClaw submission agent and fold its platform-native submission authority into the scheduled Cowork run, which now drafts AND submits in a single pass using Claude's built-in browser (persistent profile shared across sessions). The historical 16 August 2026 split and the OpenClaw section are retained below for audit only and are no longer active. Cowork reads this file at run start. Historical dated rules referenced by past digests remain binding except where the 4 December 2026 rule explicitly supersedes them.
 
 ---
 
@@ -8,12 +8,12 @@ Last restructured 16 August 2026 to reflect the split between the Cowork draftin
 
 | Concern | Owner | Never touched by |
 |---|---|---|
-| Search, score, tailor, render CV and CL, write to applied-log.csv, commit and push git, create new Notion rows in status drafted, create Gmail draft of daily digest | Cowork Drafting Agent | OpenClaw |
-| Open Apply Link in browser for platform-native listings only (LinkedIn, Xing, StepStone, Indeed Easy-Apply flows), upload CV and CL PDFs, submit, verify success, flip Notion Status from drafted to applied, set Date Applied, paste LinkedIn outreach into compose window for Rah to send, write OpenClaw_Apply_Run digest | OpenClaw Submission Agent | Cowork |
-| Company-portal submissions (careers.bmwgroup.jobs, jobs.sap.com, jobs.siemens.com, careers.bshgroup.com, and any other company-owned careers domain) | Rah, manually | Both agents |
-| Editing CLAUDE.md, master-projects.md, historical Job_Digest_*.md | Rah only | Both agents |
+| Search, score, tailor, render CV and CL, write to applied-log.csv, commit and push git, create new Notion rows in status drafted, create Gmail draft of daily digest | Cowork (scheduled, cloud) | anyone else |
+| Platform-native submission via Claude's built-in browser (LinkedIn Easy Apply, Xing Schnelle Bewerbung, StepStone Schnelle Bewerbung, Indeed Easy Apply), upload CV and CL PDFs, verify success, flip Notion Status drafted to applied, set Date Applied, paste LinkedIn outreach into compose window and STOP (never click send) | Cowork (same scheduled run, after drafting) | anyone else |
+| Company-portal submissions (careers.bmwgroup.jobs, jobs.sap.com, jobs.siemens.com, careers.bshgroup.com, and any other company-owned careers domain) | Rah, manually | Cowork |
+| Editing CLAUDE.md, master-projects.md, historical Job_Digest_*.md | Rah only | Cowork |
 
-Both agents pull the latest repo at run start. Only Cowork pushes. OpenClaw never commits or pushes.
+Cowork pulls the latest repo at run start and pushes at the end. There is no second agent.
 
 ---
 
@@ -24,7 +24,7 @@ Both agents pull the latest repo at run start. Only Cowork pushes. OpenClaw neve
 3. **Never fabricate an outcome.** Halting a row is always better than a false success. This applies to both a false "applied" flag from OpenClaw and a false "drafted" flag from Cowork when a render failed.
 4. **Every write must be auditable.** If you cannot point to specific evidence (confirmation page string, screenshot, tool return value, Notion query result), do not make the write.
 5. **Report exactly what happened.** Every digest lists successes, halts, skips, drift, and any tool that failed. Silent downgrades to a lesser deliverable are forbidden; the previous silent downgrade to Markdown only counts as a rule violation, not a limitation to accept.
-6. **Never send LinkedIn messages automatically.** Ever. LinkedIn's terms of service ban it and Rah's account is not disposable. OpenClaw pastes messages into the compose window and stops there. Cowork never opens a LinkedIn compose window at all.
+6. **Never send LinkedIn messages automatically.** Ever. LinkedIn's terms of service ban it and Rah's account is not disposable. Cowork may open the compose window and paste the drafted outreach text in, then STOP. Rah clicks send himself.
 7. **Never enter passwords, complete account creation, accept payment, sign agreements, or provide a salary number.** This holds for both agents in every context.
 8. **Historical dated rules remain binding.** Rules referenced in past digests by date (28 July 2026 yield reset, 14 July 2026 status source of truth, 11 July 2026 reconciliation, 3 July 2026 v3 CV template, 4 August 2026 CV three-page hard cap (superseded by 19 August 2026 two page cap), 11 August 2026 CoverLetter PDF required, 12 July 2026 warm outreach, 20 July 2026 language match, 13 August 2026 auto-apply platform native and DataTransfer upload, 2 August 2026 SS Engineers two Experience entries, 18 July 2026 XYZ bullet format, 19 July 2026 Lebenslauf CV layout, 19 August 2026 CV content rules: no hyphens, no parentheses in bullets, Languages EN+DE only, German wording locked to "B1, in progress" / "B1, laufend", no page numbers/headers/footers, two page hard cap, 24 August 2026 SS Engineers visibility switch, 25 August 2026 JobTeaser search source, 26 August 2026 target roles narrowed to AI Engineer and AI Evaluation, 26 August 2026 Bachelor Thesis visibility switch default off, 17 September 2026 plain language explanation pattern) still apply. When in doubt about the exact text of a historical rule, consult the digest that first cited it or the routing notes in master-projects.md.
 9. **Explain in plain language, every time.** See the dedicated 17 September 2026 rule below for the exact pattern. This applies to chat replies, digest summaries, and any other explanation either agent gives Rah.
@@ -68,6 +68,116 @@ found one CSV/Notion drift item on invariant #1" the chat reply said
 "Your spreadsheet said one job was still 'drafted,' but Notion already
 had the right answer (not listed anymore). I fixed the spreadsheet to
 match Notion." Same fact, no jargon.
+
+---
+
+## 4 December 2026 rule: Cowork absorbs platform-native submission via Claude's built-in browser; OpenClaw retired
+
+Rah's decision on 4 Dec 2026: OpenClaw is out of the pipeline. The scheduled
+Cowork run (cloud sandbox) now handles BOTH drafting and platform-native
+submission in a single pass, using Claude's built-in browser pane (tools
+named `mcp__Claude_Browser__*` / `mcp__remote-devices__Claude_Browser__*`).
+This supersedes the 13 Aug 2026 auto-apply rule's attribution to OpenClaw
+and the 16 Aug 2026 split-of-responsibilities table. The DataTransfer
+upload mechanic from 13 Aug 2026 is retained; only the agent that performs
+it changes.
+
+**Why the built-in browser works where the real Chrome did not.** The
+scheduled run executes in a cloud sandbox with no access to Rah's local
+Chrome. Claude's built-in browser, by contrast, keeps a persistent profile
+shared across sessions of this account — a one-time login to LinkedIn,
+Xing, StepStone, Indeed persists cookies into subsequent scheduled runs.
+Rah logs in once, through the pane, from his desktop app; later scheduled
+runs reuse those sessions.
+
+### Scope of submission authority (platform-native only, unchanged)
+
+In scope for scheduled auto-submission:
+- linkedin.com/jobs listings whose Apply button is Easy Apply and keeps
+  the flow inside LinkedIn.
+- xing.com/jobs listings with Schnelle Bewerbung / Easy Apply inside Xing.
+- stepstone.de/stellenangebote with Schnelle Bewerbung inside StepStone.
+- indeed.com/viewjob with Easy Apply inside Indeed.
+
+Out of scope, Status stays `drafted`, Apply Method set to `company-portal`,
+Notes appended with "company-portal, Rah to submit manually":
+- Any Apply Link that redirects to a company-owned careers domain
+  (jobs.sap.com, careers.bmwgroup.jobs, jobs.siemens.com,
+  careers.bshgroup.com, Workday / SuccessFactors / SmartRecruiters /
+  Greenhouse / Lever instances hosted by the employer, and any other
+  careers portal the employer runs themselves).
+- Any listing where it is ambiguous whether the flow is platform-native
+  or portal: default to `company-portal` and skip.
+
+### Safety rules (still binding, none relaxed)
+
+The following shared invariants and historical rules remain in force and
+absolutely cap Cowork's submission authority:
+
+- **Invariant #3** halt-beats-false-success: never write `applied` without
+  verified success (explicit confirmation page, success toast, or
+  confirmation email preview string). A blank page, a spinner, a redirect
+  to the job listing, or "processing" is NOT verification.
+- **Invariant #6** never auto-send LinkedIn messages. Cowork may open the
+  compose window and paste the drafted outreach text; it must NOT click
+  send. Screenshot the pasted compose, save under
+  `/tmp/JobSearch/outreach_screenshots/[company]_[timestamp].png`, leave
+  Outreach Status at `not sent`, append "message pasted [timestamp],
+  awaiting Rah send" to Notion Notes, and keep the tab open for Rah.
+- **Invariant #7** never enter passwords, complete account creation,
+  accept payment, sign agreements. Salary-required fields take exactly
+  **15 EUR/hour** (or platform-equivalent ~1200 EUR/month for 20h/week,
+  ~15600 EUR/year). Optional salary fields stay blank. Salary expectation
+  prose in narrative fields inherits the deliverable language from the
+  drafted CV (DE track = German, EN track = English).
+- **CAPTCHA, 2FA, email/phone verification, "verify you are human"** →
+  halt that role, record `halted-CAPTCHA` (or the specific reason), move
+  to next. Never attempt to solve.
+- **Login wall** on any of the four platforms → halt that role with
+  `halted-login-wall`. Do NOT try to log in; Rah refreshes the built-in
+  browser session manually when cookies expire.
+- **Suspicious upload prompt or changed page structure** → halt with
+  `halted-upload-rejected` / `halted-field-unknown` and screenshot.
+- **Human-facing questions not answerable from Rah's profile** (German B1
+  in progress, Werkstudent 20 h/week, availability now for Werkstudent
+  and April 2027 for full time, notice period 4 weeks, Indian student
+  visa with work permit) → halt, do not invent.
+- **Between roles**: close every application and job-listing tab before
+  the next role, wait 20 to 40 seconds. No dead tabs. Rapid succession
+  and tab accumulation both trip bot detection.
+
+### Where submission fits in the step-by-step
+
+Submission happens as a new step 6.5, after dual-write (step 6) and
+before digest + Gmail (step 7). The full revised order is in the Cowork
+step-by-step section below; this rule only declares the authority and
+caps. Flipping Notion Status from `drafted` to `applied` and writing
+Date Applied is now Cowork's write; the corresponding never-touched line
+in the old Cowork header is retired.
+
+### Digest reporting
+
+The daily `Job_Digest_YYYY-MM-DD.md` now carries a dedicated
+**"Submission pass"** section, with:
+- Per-row outcome: `applied`, `skipped-company-portal`,
+  `halted-CAPTCHA`, `halted-login-wall`, `halted-verification-failed`,
+  `halted-upload-rejected`, `halted-field-unknown`,
+  `skipped-outreach-only`.
+- Counts: submitted, skipped-company-portal (out of scope), halted by
+  reason.
+- Outreach: messages pasted, awaiting Rah's send, with screenshot paths.
+- Any Notion writes that failed.
+- Any built-in browser session that looked expired (so Rah knows to
+  refresh the login).
+
+### The OpenClaw section below is retired, not deleted
+
+The `## Agent B, the OpenClaw Submission Agent` section further down
+remains in this file as historical context for audit purposes only.
+Cowork does not read it as active instructions. All its submission
+rules were transplanted into this 4 December 2026 rule plus the revised
+Cowork step-by-step; where any text in the OpenClaw section conflicts
+with text above or below, this 4 December 2026 rule wins.
 
 ---
 
@@ -192,8 +302,8 @@ Cowork fetches from while searching, alongside the existing sources.
 
 **Trigger:** scheduled task in Cowork, runs on cron in the cloud sandbox.
 **Repo path at run time:** /tmp/JobSearch (cloned fresh each run).
-**Owns writes to:** applied-log.csv, files under drafts/*, Job_Digest_YYYY-MM-DD.md, role_configs_YYYYMMDD.py, run_YYYYMMDD.py, new Notion rows in status drafted, Gmail drafts of the daily digest, git commits and pushes to main.
-**Never touches:** Notion Status flips out of drafted, Notion Date Applied, Notion Outreach Status, the LinkedIn or Xing compose windows, any files under /Users/rahulrawat/Desktop/jobSearchClaude (that's OpenClaw's working checkout).
+**Owns writes to:** applied-log.csv, files under drafts/*, Job_Digest_YYYY-MM-DD.md, role_configs_YYYYMMDD.py, run_YYYYMMDD.py, new Notion rows in status drafted, Notion Status flips drafted → applied (platform-native only, after verified submission), Notion Date Applied, Notion Apply Method, Notion Notes appends, Gmail drafts of the daily digest, git commits and pushes to main.
+**Never touches:** Notion Outreach Status beyond pasting text + screenshot (Rah flips it to `sent` himself after clicking), any company-portal submission (those stay `drafted` for Rah to do manually).
 
 ### Cowork step-by-step
 
@@ -211,11 +321,33 @@ Cowork fetches from while searching, alongside the existing sources.
 
 6. Dual write. Append every newly drafted role to applied-log.csv with status drafted. Create the matching Notion row using the schema in the shared invariants section (Company as title, Role, Location, Source, Status drafted, German Level, Date Drafted, Draft Path, Apply Link, Apply Method if known, LinkedIn Profile if known, LinkedIn Message if drafted).
 
-7. Digest and Gmail. Write Job_Digest_YYYY-MM-DD.md with top cut, watchlist, dropped roles, transparency block, backlog gate result, platform breakdown, language track decisions, and apply method per role. Create a Gmail draft to rahulrawat2r@gmail.com with the digest. Never send.
+6.5. Submission pass via Claude's built-in browser (per 4 December 2026 rule). Query Notion for every row where Status = `drafted`, sorted oldest-first by Date Drafted (backlog before today's fresh drafts). For each row:
+
+   a. Open the Apply Link in the built-in browser pane (`preview_start` or `tabs_create` + `navigate`).
+
+   b. Classify: if the final URL is on linkedin.com / xing.com / stepstone.de / indeed.com AND an Easy Apply / Schnelle Bewerbung flow that stays on the platform is present, set Notion Apply Method = `platform-native` and proceed. If the Apply button redirects to a company-owned careers domain (or the classification is ambiguous), set Apply Method = `company-portal`, leave Status at `drafted`, append `"company-portal, Rah to submit manually"` to Notes, close the tab, skip.
+
+   c. Click Easy Apply / Schnelle Bewerbung. Upload drafts/[folder]/CV_Rahul_Rawat.pdf via the DataTransfer injection method (13 Aug 2026 rule); verify input.files[0].name and size match. Upload drafts/[folder]/CoverLetter_Rahul_Rawat.pdf the same way. If CL upload is optional and absent, note in Notes. If upload verification fails, HALT with `halted-upload-rejected`.
+
+   d. Answer structured fields from Rah's profile only: German B1 in progress, Werkstudent 20h/week, availability now for Werkstudent and April 2027 for full time, notice period 4 weeks, Indian student visa with work permit. Salary-required = 15 EUR/hour (or platform equivalent). Salary-optional = blank. Free-text language = deliverable language (DE track = German, EN track = English). If any required field cannot be answered from this list, HALT with `halted-field-unknown`.
+
+   e. CAPTCHA / 2FA / email or phone verification / "verify you are human" / login wall → HALT with the matching reason code, screenshot, skip to next role. Do NOT solve, do NOT log in.
+
+   f. Submit. Wait for explicit success (confirmation page string, success toast, "application received" / "Bewerbung eingegangen" or equivalent). A blank page, spinner, or redirect to the listing is NOT verification (invariant #3). Screenshot the success state to `/tmp/JobSearch/success_screenshots/[company]_[timestamp].png`.
+
+   g. On verified success: flip Notion Status to `applied`, set Date Applied = today, append confirmation string + screenshot path to Notes. On failure or ambiguity: leave Status `drafted`, record the halt reason in the digest.
+
+   h. LinkedIn outreach draft-paste (if Outreach Status = `not sent` AND LinkedIn Profile is a valid linkedin.com/in/ URL AND LinkedIn Message is populated): open the profile, click Message, paste the drafted text in the compose window, screenshot to `/tmp/JobSearch/outreach_screenshots/[company]_[timestamp].png`, leave Outreach Status at `not sent`, append `"message pasted [timestamp], awaiting Rah send"` to Notes, leave the tab open. NEVER click send (invariant #6). If the compose window shows "message limit reached" or similar, HALT outreach for that row with `skipped-outreach-limit`.
+
+   i. Close ALL application and job-listing tabs opened for this role. Wait 20 to 40 seconds before the next role. No dead tabs, no rapid succession.
+
+   j. If any platform shows a login wall in 3+ consecutive rows, STOP the submission pass entirely, mark the session cookies as expired in the digest, and tell Rah to refresh logins in the built-in browser pane manually. Do not try to log in.
+
+7. Digest and Gmail. Write Job_Digest_YYYY-MM-DD.md with: drafting block (top cut, watchlist, dropped roles, transparency, backlog gate result, platform breakdown, language track decisions, apply method per role) AND submission block (per-row outcome table from step 6.5, counts of submitted / skipped-company-portal / halted-by-reason, outreach messages pasted with screenshot paths, any Notion write failures, any expired-session warnings). Create a Gmail draft to rahulrawat2r@gmail.com with the digest. Never send.
 
 8. Commit and push. `git add -A`, commit with a message naming the date and count, push to main. If push fails, retry once, then flag in the digest. Do not force push. **24 August 2026 rule:** the repo has "Allow auto-merge" and "Automatically delete head branches" enabled at Rah's request, specifically so scheduled-run branches stop piling up. After the push lands and a PR exists for the branch (opened by the Claude Code platform, or by Cowork itself via the GitHub API if none appeared), merge it: try `enable_pr_auto_merge` first, and if it reports the PR is already in clean status (this repo has no CI checks, so that is the normal case), merge it directly instead — auto-merge only matters if a required check ever gets added later. The merge deletes the branch automatically per the repo setting. If a merge conflict against main blocks this (a same-day run already pushed first), resolve it per the standing merge-conflict handling before merging, and never force-resolve a conflict where both sides changed the same logic without flagging it in the digest.
 
-9. Verify. Confirm every drafted folder has all eight deliverables. Confirm CSV and Notion drafted counts match after the run. Confirm the push landed with `git log -1 origin/main`. End the final chat message with a short summary: N new roles drafted, backlog now M drafted in Notion, git commit hash, Gmail draft status.
+9. Verify. Confirm every drafted folder has all eight deliverables. Confirm CSV and Notion counts reconcile after the run (drafted + applied delta both match step 6.5 outcomes). Confirm the push landed with `git log -1 origin/main`. End the final chat message with a short summary (plain-language pattern, 17 Sep 2026 rule): N new roles drafted, M submitted, K halted (with top halt reasons), backlog now X drafted in Notion, git commit hash, Gmail draft status.
 
 ### Cowork failure philosophy
 
@@ -223,7 +355,9 @@ Optimising for HONESTY over throughput. A run that drafts zero roles and reports
 
 ---
 
-## Agent B, the OpenClaw Submission Agent
+## Agent B, the OpenClaw Submission Agent [RETIRED 4 December 2026, historical only, not active]
+
+> **Retirement notice (4 December 2026):** OpenClaw is out of the pipeline. The scheduled Cowork run now handles platform-native submission itself via Claude's built-in browser, per the 4 December 2026 rule above. Everything below this heading is kept for audit of past runs and MUST NOT be read as active instructions. Where any text here conflicts with the 4 December 2026 rule or the revised Cowork step-by-step, those win.
 
 **Trigger:** manual only, from Rah's Mac. There is no cron and no schedule. Rah invokes OpenClaw when he chooses to run a submission pass.
 **Scope:** platform-native listings only. That means Apply Links on linkedin.com/jobs (Easy Apply), xing.com/jobs (Easy Apply / Schnelle Bewerbung), stepstone.de/stellenangebote (Schnelle Bewerbung), and indeed.com/viewjob (Easy Apply) where the entire application flow stays inside the aggregator. Company-portal listings (careers.bmwgroup.jobs, jobs.sap.com, jobs.siemens.com, careers.bshgroup.com, and any other company-owned careers domain) are OUT OF SCOPE and Rah submits them manually.
