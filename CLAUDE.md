@@ -10,8 +10,7 @@ Last restructured 4 December 2026 to retire the OpenClaw submission agent and fo
 |---|---|---|
 | Search, score, tailor, render CV and CL, write to applied-log.csv, commit and push git, create new Notion rows in status drafted, create Gmail draft of daily digest | Cowork (scheduled, cloud) | anyone else |
 | Platform-native submission via Claude's built-in browser (LinkedIn Easy Apply, Xing Schnelle Bewerbung, StepStone Schnelle Bewerbung, Indeed Easy Apply), upload CV and CL PDFs, verify success, flip Notion Status drafted to applied, set Date Applied, paste LinkedIn outreach into compose window and STOP (never click send) | Cowork (same scheduled run, after drafting) | anyone else |
-| Company-portal submissions that allow guest apply with no account or login (4 Dec 2026 guest apply rule) | Cowork | anyone else |
-| Company-portal submissions that need an account or login (careers.bmwgroup.jobs, jobs.sap.com, jobs.siemens.com, careers.bshgroup.com, Workday, SuccessFactors, and similar) | Rah, manually | Cowork |
+| Company-portal submissions (careers.bmwgroup.jobs, jobs.sap.com, jobs.siemens.com, careers.bshgroup.com, and any other company-owned careers domain) | Rah, manually | Cowork |
 | Editing CLAUDE.md, master-projects.md, historical Job_Digest_*.md | Rah only | Cowork |
 
 Cowork pulls the latest repo at run start and pushes at the end. There is no second agent.
@@ -106,48 +105,6 @@ Easy Apply only when scores are close" wording.
   fit first.
 - Scope, language, honesty and all submission safety rules are unchanged.
   An Easy Apply job that does not fit the scope is still dropped.
-
----
-
-## 4 December 2026 rule: guest apply on company websites
-
-Rah's live instruction, 4 Dec 2026 (option A): Cowork may also submit on a
-company's own careers website, but ONLY when the site lets a candidate
-apply as a guest, with no account, no login and no password. Typical
-examples: Ashby, Personio, Join, Teamtailor, onlyfy, simple company forms.
-
-Allowed:
-- Fill the form from Rah's profile only: name Rahul Rawat, email
-  rahulrawat2r@gmail.com, phone 015563603340, city Mannheim, LinkedIn
-  linkedin.com/in/rahulrawat2r/, GitHub github.com/rahulrawat20022002,
-  German B1 in progress, full time, earliest start April 2027, notice
-  period 4 weeks, salary and visa answers exactly as in the full time only
-  rule. Optional fields stay blank.
-- Upload that role's tailored CV and cover letter PDFs. If the form
-  requires a transcript, degree certificate or enrolment certificate, use
-  the matching file in `additional documents/`. Never upload the ID
-  (ausweis) and never upload anything not explicitly required.
-- If the site offers "apply as guest" next to "create account", choose
-  guest.
-
-Halt that role (leave Status `drafted`, Apply Method `company-portal`,
-record the reason in Notes and the digest):
-- Any account creation, login, password, or "sign in with" step:
-  `halted-account-required`. Workday, SuccessFactors, SAP, Siemens, BMW
-  and similar login portals always land here.
-- CAPTCHA, email or phone code: `halted-CAPTCHA` / `halted-verification`.
-- A required field not answerable from the list above, for example a
-  street address or date of birth: `halted-field-unknown`.
-- A required consent or terms checkbox: `halted-consent-needed`, until Rah
-  gives a standing answer on consent in this file. Optional checkboxes
-  (newsletter, talent pool, job alerts) always stay unticked.
-- Anything that looks unusual: halt and screenshot.
-
-Success needs the same proof as Easy Apply: an explicit confirmation page
-or message plus a screenshot. Then flip Notion to `applied` and set Date
-Applied. This rule replaces the older "company-portal = Rah only" wording
-in the table above, the out of scope list, and step 6.5b, where they
-conflict.
 
 ---
 
@@ -385,7 +342,7 @@ Cowork fetches from while searching, alongside the existing sources.
 **Trigger:** scheduled task in Cowork, runs on cron in the cloud sandbox.
 **Repo path at run time:** /tmp/JobSearch (cloned fresh each run).
 **Owns writes to:** applied-log.csv, files under drafts/*, Job_Digest_YYYY-MM-DD.md, role_configs_YYYYMMDD.py, run_YYYYMMDD.py, new Notion rows in status drafted, Notion Status flips drafted → applied (platform-native only, after verified submission), Notion Date Applied, Notion Apply Method, Notion Notes appends, Gmail drafts of the daily digest, git commits and pushes to main.
-**Never touches:** Notion Outreach Status beyond pasting text + screenshot (Rah flips it to `sent` himself after clicking), any company-portal submission that needs an account or login (those stay `drafted` for Rah to do manually; guest apply portals are handled per the 4 December 2026 guest apply rule).
+**Never touches:** Notion Outreach Status beyond pasting text + screenshot (Rah flips it to `sent` himself after clicking), any company-portal submission (those stay `drafted` for Rah to do manually).
 
 ### Cowork step-by-step
 
@@ -407,7 +364,7 @@ Cowork fetches from while searching, alongside the existing sources.
 
    a. Open the Apply Link in the built-in browser pane (`preview_start` or `tabs_create` + `navigate`).
 
-   b. Classify: if the final URL is on linkedin.com / xing.com / stepstone.de / indeed.com AND an Easy Apply / Schnelle Bewerbung flow that stays on the platform is present, set Notion Apply Method = `platform-native` and proceed. If the Apply button redirects to a company-owned careers domain (or the classification is ambiguous), set Apply Method = `company-portal` and follow the 4 December 2026 guest apply rule: submit only if the site allows guest apply with no account or login; otherwise leave Status at `drafted`, append `"company-portal, Rah to submit manually"` plus the halt reason to Notes, close the tab, skip.
+   b. Classify: if the final URL is on linkedin.com / xing.com / stepstone.de / indeed.com AND an Easy Apply / Schnelle Bewerbung flow that stays on the platform is present, set Notion Apply Method = `platform-native` and proceed. If the Apply button redirects to a company-owned careers domain (or the classification is ambiguous), set Apply Method = `company-portal`, leave Status at `drafted`, append `"company-portal, Rah to submit manually"` to Notes, close the tab, skip.
 
    c. Click Easy Apply / Schnelle Bewerbung. Upload drafts/[folder]/CV_Rahul_Rawat.pdf via the DataTransfer injection method (13 Aug 2026 rule); verify input.files[0].name and size match. Upload drafts/[folder]/CoverLetter_Rahul_Rawat.pdf the same way. If CL upload is optional and absent, note in Notes. If upload verification fails, HALT with `halted-upload-rejected`.
 
@@ -593,10 +550,9 @@ Candidate targeting parameters, "Work types, 4 December 2026 narrowing".
   sponsorship?" = **Yes**. Any other visa or residence question not
   covered by these two answers: halt with `halted-field-unknown`.
 - Existing drafted rows for Werkstudent, internship, or thesis roles (Rah,
-  4 Dec 2026: keep as they are): not submitted, not deleted. Update, same
-  day: Rah chose to set the 14 old Werkstudent drafted rows to
-  `withdrawn`. Any older non full time row still found as `drafted` is
-  skipped and listed in the digest as `skipped-not-full-time`.
+  4 Dec 2026: keep as they are): not submitted, not withdrawn, not
+  deleted. They stay `drafted` for Rah's own tracking and appear in the
+  digest as `skipped-not-full-time`.
 - Cowork must not widen scope back on its own judgement.
 
 ---
