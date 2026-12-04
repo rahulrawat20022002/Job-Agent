@@ -1,4 +1,49 @@
-# Job Digest 2026-12-04 (paused run)
+# Job Digest 2026-12-04
+
+## Update, second pass on Rah's live instruction
+
+### Bottom line
+On your instruction I skipped the old backlog and searched from scratch. I drafted 3 new full time roles and submitted none, because all 3 must be applied on the company's own website.
+
+### New roles drafted (all 8 files each, CV 2 pages, cover letter 1 page)
+
+| # | Company | Role | Where | Language track | German asked | How to apply |
+|---|---|---|---|---|---|---|
+| 1 | Aleph Alpha Research GmbH | AI R&D Software Engineer, Multilinguality | Heidelberg | EN | not required | Company site (Ashby): https://jobs.ashbyhq.com/AlephAlpha/09c49a02-8923-447c-ba08-816b571a57cd |
+| 2 | Infios | Machine Learning Engineer, KI Sprachmodelle LLM | Bremen | DE | very good German OR English | Company careers page (posting says LinkedIn applications not accepted) |
+| 3 | Machine Learning Reply GmbH | Junior AI Application Engineer, AI Products LLM und RAG | Muenchen | DE | very good German (risk at B1) | LinkedIn "Apply" sends you off LinkedIn, no Easy Apply |
+
+Honest gaps, not claimed in any CV or letter:
+- Aleph Alpha wants PyTorch, Ray or Flyte, and LLM post training.
+- Infios wants hands on LLM training or fine tuning.
+- Each letter says plainly these are things you would learn on the job.
+- The CV auto trim kept 1 project (Multi Agent RAG) to stay at 2 pages; the letters still mention CreditIQ.
+
+### Submission pass
+- Submitted: 0.
+- Company portal, left for you: 3 (table above).
+- Built-in browser: LinkedIn opened and you are still logged in. Xing, StepStone and Indeed were not tested.
+- Old 14 Werkstudent rows: untouched, skipped as not full time.
+- LinkedIn messages pasted: 0 (no contact found for these roles).
+
+### Watchlist, not drafted
+- Railslove, Koeln, (Junior) AI Engineer: fluent German required, apply by email.
+- DataClue, Gruenwald, Junior Forward Deployed Engineer Applied AI: very good German required.
+- Soorce, Mannheim, Agentic Engineer Workflows: German C1 required.
+- DeepRec.ai, remote Germany, AI Engineer: recruiter ad, professional German required.
+- Dropped as likely closed: ZDF Sparks (posting from Feb 2026, LinkedIn link 404), Accenture Junior Applied AI Engineer (no longer accepting).
+- Dropped: Lennertz and Co (retitled Analyst, C1 German), Exxeta AI Inference Engineer (not junior).
+
+### Sources used
+Indeed (1, the cap), LinkedIn, Xing and StepStone via web search, arbeitnow, englishjobsingermany. JobTeaser search gave nothing in scope. No prompt injection seen.
+
+### Notion and spreadsheet
+- 3 new rows added to both, status drafted.
+- Notion drafted count is now 17 (14 old Werkstudent + 3 new). Next scheduled run will pause again unless option A or B below is chosen.
+
+---
+
+## First pass (scheduled run, paused)
 
 ## Bottom line
 No new roles drafted and nothing submitted today: Notion still has 14 roles in "drafted", which keeps drafting on hard pause, and all 14 are Werkstudent roles that the new full time only rule says not to submit.
