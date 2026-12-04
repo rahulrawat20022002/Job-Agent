@@ -116,6 +116,16 @@ For the Job Search Daily task, read these CLAUDE.md passages as follows:
    Any older non full time row still found as `drafted` is skipped and
    listed as `skipped-not-full-time`.
 
+## Proof this file was read
+
+The first line of every Job_Digest_YYYY-MM-DD.md written by Job Search
+Daily, and of its Gmail draft, must be exactly:
+
+`Rules read: CLAUDE.md + rules_job_search_daily.md. Built-in browser: available / NOT available.`
+
+(pick one for the browser part). If that line is missing, the run did not
+follow this file.
+
 ## Requirement for auto apply
 
 Easy Apply and guest apply submissions need Claude's built-in browser,
