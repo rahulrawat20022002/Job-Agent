@@ -96,3 +96,10 @@ Outreach pasted: 0. Notion write failures: none (no writes attempted). Expired b
 - Sources searched: none (paused). No prompt injection content seen. Blue Card 2027 reminder: not yet due (starts 1 January 2027).
 - Deliverables: 0 roles, 0 files rendered, 0 CSV rows, 0 Notion writes.
 - Unmerged remote branches: 89 refs under origin (from `git branch -r`), still cluttering the repo per the 2026-11-11 digest.
+
+---
+
+## Update, third pass: old backlog withdrawn (Rah chose option A, live, 4 Dec 2026)
+- 14 old Werkstudent rows set from drafted to withdrawn in Notion and in applied-log.csv: Atos, COBACK, Sopra Steria, coac, PRODIGY, Reply Deutschland, retorio, KontextWork, KWS SAAT, Ventum, SmartTECS, Handelsblatt, Infineon, Iits.
+- Notion drafted count now 3 (the 3 new full time roles). The next scheduled run will not pause.
+- Applications submitted this session: 0.

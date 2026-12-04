@@ -218,21 +218,21 @@ date,company,role,location,source,status,draft_path
 9/22/26,Web Computing GmbH,"Werkstudent, AI Engineer",Muenster,Company Page,applied,drafts/Web Computing Muenster Werkstudent AI Engineer/
 9/22/26,BLACKFIELD AI,"Werkstudent, AI Engineer",Bremen,Company Page,rejected,drafts/BLACKFIELD AI Bremen Werkstudent AI Engineer/
 9/22/26,Modern Drive Technology GmbH,"Werkstudent, AI Engineering",Neumarkt in der Oberpfalz,LinkedIn,applied,drafts/Modern Drive Technology Neumarkt Werkstudent AI Engineering/
-9/23/26,COBACK,"Working Student, AI Engineer",Dresden,Company Page,drafted,drafts/COBACK Dresden Working Student AI Engineer/
-9/23/26,Atos,"Werkstudent, Agentic AI (data & AI)","Paderborn, Hamburg, or Berlin",Other,drafted,drafts/Atos Paderborn Hamburg Berlin Werkstudent Agentic AI/
-9/23/26,Sopra Steria Custom Software Solutions GmbH,"Werkstudent, Agentic Coding","Muenchen, Hamburg, oder Karlsruhe",Company Page,drafted,drafts/Sopra Steria Muenchen Werkstudent Agentic Coding/
-9/24/26,coac GmbH,"Werkstudent, Softwareentwicklung und KI","Berlin/Koeln, Remote moeglich",Company Page,drafted,drafts/coac Berlin Koeln Werkstudent Softwareentwicklung KI/
-9/24/26,PRODIGY Consulting GmbH,"Werkstudent, AI Experimenter fuer LLM und Dokumentenverarbeitung","Deutschlandweit, Remote",Other,drafted,drafts/PRODIGY Consulting Remote Werkstudent AI Experimenter LLM Document/
-9/24/26,Reply Deutschland SE,"Werkstudent, AI Business Solutions und Agents","Frankfurt am Main u.a., teilweise Remote",JobTeaser,drafted,drafts/Reply Deutschland Werkstudent AI Business Solutions Agents/
-9/25/26,retorio GmbH,"Working Student, AI Engineer, Agentic Systems",Munich,StepStone,drafted,drafts/Retorio Munich Working Student AI Engineer Agentic Systems/
-9/25/26,KontextWork GbR,"Werkstudent KI Engineer, Generative KI und LLM",Hannover,StepStone,drafted,drafts/KontextWork Hannover Werkstudent KI Engineer Generative KI LLM/
-9/25/26,KWS SAAT SE and Co KGaA,"Working Student, Global IT, AI and LLM Solutions",Einbeck,Company Page,drafted,drafts/KWS SAAT Einbeck Working Student Global IT AI LLM Solutions/
+9/23/26,COBACK,"Working Student, AI Engineer",Dresden,Company Page,withdrawn,drafts/COBACK Dresden Working Student AI Engineer/
+9/23/26,Atos,"Werkstudent, Agentic AI (data & AI)","Paderborn, Hamburg, or Berlin",Other,withdrawn,drafts/Atos Paderborn Hamburg Berlin Werkstudent Agentic AI/
+9/23/26,Sopra Steria Custom Software Solutions GmbH,"Werkstudent, Agentic Coding","Muenchen, Hamburg, oder Karlsruhe",Company Page,withdrawn,drafts/Sopra Steria Muenchen Werkstudent Agentic Coding/
+9/24/26,coac GmbH,"Werkstudent, Softwareentwicklung und KI","Berlin/Koeln, Remote moeglich",Company Page,withdrawn,drafts/coac Berlin Koeln Werkstudent Softwareentwicklung KI/
+9/24/26,PRODIGY Consulting GmbH,"Werkstudent, AI Experimenter fuer LLM und Dokumentenverarbeitung","Deutschlandweit, Remote",Other,withdrawn,drafts/PRODIGY Consulting Remote Werkstudent AI Experimenter LLM Document/
+9/24/26,Reply Deutschland SE,"Werkstudent, AI Business Solutions und Agents","Frankfurt am Main u.a., teilweise Remote",JobTeaser,withdrawn,drafts/Reply Deutschland Werkstudent AI Business Solutions Agents/
+9/25/26,retorio GmbH,"Working Student, AI Engineer, Agentic Systems",Munich,StepStone,withdrawn,drafts/Retorio Munich Working Student AI Engineer Agentic Systems/
+9/25/26,KontextWork GbR,"Werkstudent KI Engineer, Generative KI und LLM",Hannover,StepStone,withdrawn,drafts/KontextWork Hannover Werkstudent KI Engineer Generative KI LLM/
+9/25/26,KWS SAAT SE and Co KGaA,"Working Student, Global IT, AI and LLM Solutions",Einbeck,Company Page,withdrawn,drafts/KWS SAAT Einbeck Working Student Global IT AI LLM Solutions/
 9/26/26,Rohde & Schwarz,"Werkstudent, AI Agents fuer Software Engineering",Stuttgart,Company Page,rejected,drafts/Rohde Schwarz Stuttgart Werkstudent AI Agents Software Engineering/
-9/26/26,Ventum Consulting GmbH & Co. KG,"Werkstudent, AI",Muenchen,Company Page,drafted,drafts/Ventum Consulting Muenchen Werkstudent AI/
-9/26/26,SmartTECS Cyber Security GmbH,"Werkstudent, AI Engineer","Chemnitz, Dresden",Other,drafted,drafts/SmartTECS Cyber Security Chemnitz Dresden Werkstudent AI Engineer/
-10/18/26,Handelsblatt Media Group,"Werkstudent, KI Entwicklung Schwerpunkt Python und AI Applications",Duesseldorf,Other,drafted,drafts/Handelsblatt Media Group Duesseldorf Werkstudent KI Entwicklung/
-10/18/26,Infineon Technologies,"Working Student, Generative AI and Agent Engineering",Munich,LinkedIn,drafted,drafts/Infineon Munich Working Student Generative AI Agent Engineering/
-10/18/26,Iits,"Working Student, AI Engineer LLMs und KI Agenten","Remote, Deutschland",Company Page,drafted,drafts/Iits Remote Werkstudent AI Engineer LLMs und KI Agenten/
+9/26/26,Ventum Consulting GmbH & Co. KG,"Werkstudent, AI",Muenchen,Company Page,withdrawn,drafts/Ventum Consulting Muenchen Werkstudent AI/
+9/26/26,SmartTECS Cyber Security GmbH,"Werkstudent, AI Engineer","Chemnitz, Dresden",Other,withdrawn,drafts/SmartTECS Cyber Security Chemnitz Dresden Werkstudent AI Engineer/
+10/18/26,Handelsblatt Media Group,"Werkstudent, KI Entwicklung Schwerpunkt Python und AI Applications",Duesseldorf,Other,withdrawn,drafts/Handelsblatt Media Group Duesseldorf Werkstudent KI Entwicklung/
+10/18/26,Infineon Technologies,"Working Student, Generative AI and Agent Engineering",Munich,LinkedIn,withdrawn,drafts/Infineon Munich Working Student Generative AI Agent Engineering/
+10/18/26,Iits,"Working Student, AI Engineer LLMs und KI Agenten","Remote, Deutschland",Company Page,withdrawn,drafts/Iits Remote Werkstudent AI Engineer LLMs und KI Agenten/
 12/4/26,Aleph Alpha Research GmbH,"AI R&D Software Engineer, Multilinguality",Heidelberg,Indeed,drafted,drafts/Aleph Alpha Heidelberg AI RD Software Engineer Multilinguality/
 12/4/26,Infios,"Machine Learning Engineer, KI Sprachmodelle LLM",Bremen,LinkedIn,drafted,drafts/Infios Bremen Machine Learning Engineer KI Sprachmodelle LLM/
 12/4/26,Machine Learning Reply GmbH,"Junior AI Application Engineer, AI Products LLM und RAG",Muenchen,LinkedIn,drafted,drafts/Machine Learning Reply Muenchen Junior AI Application Engineer LLM RAG/
