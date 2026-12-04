@@ -88,26 +88,6 @@ scheduled runs.
 
 ---
 
-## 4 December 2026 rule: Easy Apply jobs first
-
-Rah's live instruction, 4 Dec 2026: the first priority in every search is
-full time, in scope jobs that can be applied to with Easy Apply / Schnelle
-Bewerbung on a platform where the built-in browser is logged in (LinkedIn,
-Xing, StepStone, Indeed). This supersedes the scheduled prompt's "prefer
-Easy Apply only when scores are close" wording.
-
-- Step 4 searches those platforms first, inside the built-in browser, with
-  their Easy Apply filter switched on (for example LinkedIn's Easy Apply
-  filter), because web search tools cannot see whether a job has Easy
-  Apply.
-- Every in scope Easy Apply job that fits goes into the top cut ahead of
-  company portal jobs. Company portal jobs fill the remaining slots, best
-  fit first.
-- Scope, language, honesty and all submission safety rules are unchanged.
-  An Easy Apply job that does not fit the scope is still dropped.
-
----
-
 ## 4 December 2026 rule: Cowork absorbs platform-native submission via Claude's built-in browser; OpenClaw retired
 
 Rah's decision on 4 Dec 2026: OpenClaw is out of the pipeline. The scheduled
