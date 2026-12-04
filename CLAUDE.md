@@ -454,6 +454,27 @@ If anything at all feels off, the platform looks different from expected, a fiel
 
 ---
 
+## 4 December 2026 rule: default model for the scheduled Job Search digest is Opus 5.5
+
+Rah's standing instruction, 4 Dec 2026: every scheduled Cowork run of the
+Job Search digest (search, score, tailor, render, dual-write, submission
+pass, digest, Gmail draft, commit + push) runs on **Claude Opus 5.5**
+(model ID `claude-opus-5-5`) by default.
+
+- This binds the scheduled task only. Live chats Rah starts himself are
+  not affected; he picks the model from the client as usual.
+- If the scheduled task config has a model-override field, set it to
+  `claude-opus-5-5`. If it does not, the task invocation prompt should
+  open with "Run this on Opus 5.5" so the dispatcher picks it up, and
+  Cowork should flag in the digest's transparency block if the actual
+  run came up on a different model so Rah can fix the config.
+- Downgrading to a cheaper model mid-run on Cowork's own judgement is
+  forbidden (invariant #3 + #5: honesty over throughput, report what
+  happened). If Opus 5.5 is unavailable at run time, HALT the run and
+  flag it; do NOT silently fall back.
+
+---
+
 ## 26 August 2026 rule: target roles narrowed to AI Engineer and AI Evaluation
 
 Rah gave this instruction live (not via the scheduled prompt), so it binds
