@@ -77,7 +77,7 @@ PD_FIELDS_EN = [
     ("Portfolio", "rah-portfolio.pages.dev"),
     ("Date of birth", "20 February 2002"),
     ("Nationality", "Indian, student visa with valid work permit"),
-    ("Availability", "Werkstudent 20 hours per week immediately, full time from April 2027"),
+    ("Availability", "Full time from April 2027"),
 ]
 
 PD_FIELDS_DE = [
@@ -89,7 +89,7 @@ PD_FIELDS_DE = [
     ("Portfolio", "rah-portfolio.pages.dev"),
     ("Geburtsdatum", "20 February 2002"),
     ("Nationalität", "Indisch, Studentenvisum mit gültiger Arbeitserlaubnis"),
-    ("Verfügbarkeit", "Werkstudent 20 Stunden pro Woche sofort, Vollzeit ab April 2027"),
+    ("Verfügbarkeit", "Vollzeit ab April 2027"),
 ]
 
 # --- Section heading labels ----------------------------------------------
@@ -392,11 +392,11 @@ def html_cv(cfg):
     if is_de:
         contact_line_1 = "Mannheim, Deutschland · 015563603340 · rahulrawat2r@gmail.com"
         contact_line_2 = "rah-portfolio.pages.dev · github.com/rahulrawat20022002 · linkedin.com/in/rahulrawat2r"
-        status_line = "Immatrikuliert bis April 2027 · Sofort verfügbar · Studentenvisum mit Arbeitserlaubnis"
+        status_line = "Immatrikuliert bis April 2027 · Vollzeit verfügbar ab April 2027 · Studentenvisum mit Arbeitserlaubnis"
     else:
         contact_line_1 = "Mannheim, Germany · 015563603340 · rahulrawat2r@gmail.com"
         contact_line_2 = "rah-portfolio.pages.dev · github.com/rahulrawat20022002 · linkedin.com/in/rahulrawat2r"
-        status_line = "Enrolled through April 2027 · Available immediately · Student visa with work permit"
+        status_line = "Enrolled through April 2027 · Available full time from April 2027 · Student visa with work permit"
 
     # Experience, three entries per the 2 August 2026 rule, reverse chronological.
     # 1. eRay GmbH Data Scientist. 2. SS Engineers Junior Associate Software
@@ -748,11 +748,11 @@ def docx_cv(cfg, path):
     if is_de:
         contact_line_1 = "Mannheim, Deutschland · 015563603340 · rahulrawat2r@gmail.com"
         contact_line_2 = "rah-portfolio.pages.dev · github.com/rahulrawat20022002 · linkedin.com/in/rahulrawat2r"
-        status_line = "Immatrikuliert bis April 2027 · Sofort verfügbar · Studentenvisum mit Arbeitserlaubnis"
+        status_line = "Immatrikuliert bis April 2027 · Vollzeit verfügbar ab April 2027 · Studentenvisum mit Arbeitserlaubnis"
     else:
         contact_line_1 = "Mannheim, Germany · 015563603340 · rahulrawat2r@gmail.com"
         contact_line_2 = "rah-portfolio.pages.dev · github.com/rahulrawat20022002 · linkedin.com/in/rahulrawat2r"
-        status_line = "Enrolled through April 2027 · Available immediately · Student visa with work permit"
+        status_line = "Enrolled through April 2027 · Available full time from April 2027 · Student visa with work permit"
 
     # 19 August 2026: tag line is a pitch, or omitted. No role_strip fallback.
     header_tag = cfg.get("tag")

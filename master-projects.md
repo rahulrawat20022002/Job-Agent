@@ -68,7 +68,18 @@
   Evaluation role. Master Thesis is no longer searched as a work type at
   all per the 22 September 2026 work types narrowing below.
 - **Location:** anywhere in Germany; remote anywhere in EU
-- **Work types, 22 September 2026 narrowing:** Werkstudent / part-time and
+- **Work types, 4 December 2026 narrowing (CURRENT, supersedes the 22
+  September 2026 entry below):** FULL TIME ONLY. Per Rah's live instruction
+  on 4 December 2026, he no longer has time for Werkstudent / part-time,
+  any internship (mandatory or voluntary), or Master Thesis work. In scope:
+  full-time permanent or fixed-term roles at entry, junior, graduate, or
+  unstated seniority level, with a start date of April 2027 or flexible.
+  Out of scope: Werkstudent / part-time / Minijob, every kind of
+  internship or Praktikum, Masterarbeit / Abschlussarbeit, and senior,
+  lead, principal, staff, or head-of roles, and any posting demanding more
+  experience than Rah has. Historical rows keep their existing Status.
+  Cowork must not widen scope back on its own judgement.
+- **Work types, 22 September 2026 narrowing (SUPERSEDED 4 Dec 2026):** Werkstudent / part-time and
   Full-time / Junior full roles are IN scope. Per Rah's live instruction on
   22 September 2026, mandatory internship (Pflichtpraktikum required by the
   study programme) and Master Thesis (Masterarbeit / Abschlussarbeit) are
@@ -81,11 +92,11 @@
   their existing Status. Cowork must not widen scope back to mandatory
   internship or Master Thesis on its own judgement; only an explicit
   instruction from Rah reopens them.
-- **Pay:** not a filter. Include unpaid and low-paid roles, including unpaid voluntary internships. Do not rank or drop by compensation.
+- **Pay:** not a filter. Do not rank or drop by compensation.
 - **German level:** B1, currently in progress — accept German-language listings, but flag the required German level (none / A2 / B1 / B2 / C1) per posting and compare it against this current B1 level
 - **Base:** Mannheim — distance/commute is NOT a scoring factor. Rank by geographic tier first (all of Germany, remote or on-site, ahead of the rest of Europe), then by recency and "Best for" overlap. Note location and any relocation/on-site expectation in the digest as plain information only.
 - **Search sources:** do not rely on Indeed alone. Also try StepStone, Xing, Glassdoor, LinkedIn Jobs, JobTeaser (jobteaser.com), and company career pages (via Claude in Chrome when connected). State in the digest which sources were reachable each run.
-- **Drop from results:** dual-study / Duales Studium / apprenticeship programmes; recruiter "Quereinsteiger / career-changer" ads; mandatory internship (Pflichtpraktikum) and Master Thesis (Masterarbeit / Abschlussarbeit) postings per the 22 September 2026 work types narrowing above.
+- **Drop from results:** dual-study / Duales Studium / apprenticeship programmes; recruiter "Quereinsteiger / career-changer" ads; and, per the 4 December 2026 full time only rule above, every Werkstudent / part-time / Minijob posting, every internship or Praktikum (mandatory or voluntary), every Masterarbeit / Abschlussarbeit, and senior / lead / principal / staff / head-of roles.
 
 ---
 

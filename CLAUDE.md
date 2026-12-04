@@ -125,9 +125,12 @@ absolutely cap Cowork's submission authority:
   Outreach Status at `not sent`, append "message pasted [timestamp],
   awaiting Rah send" to Notion Notes, and keep the tab open for Rah.
 - **Invariant #7** never enter passwords, complete account creation,
-  accept payment, sign agreements. Salary-required fields take exactly
-  **15 EUR/hour** (or platform-equivalent ~1200 EUR/month for 20h/week,
-  ~15600 EUR/year). Optional salary fields stay blank. Salary expectation
+  accept payment, sign agreements. Salary-required fields: 46,000 EUR
+  per year (just above the minimum Blue Card threshold), 3,833 EUR per month, or 17 EUR
+  per hour, per the 4 December 2026
+  full time only rule (the old 15 EUR/hour
+  Werkstudent figure no longer applies).
+  Optional salary fields stay blank. Salary expectation
   prose in narrative fields inherits the deliverable language from the
   drafted CV (DE track = German, EN track = English).
 - **CAPTCHA, 2FA, email/phone verification, "verify you are human"** →
@@ -139,9 +142,8 @@ absolutely cap Cowork's submission authority:
 - **Suspicious upload prompt or changed page structure** → halt with
   `halted-upload-rejected` / `halted-field-unknown` and screenshot.
 - **Human-facing questions not answerable from Rah's profile** (German B1
-  in progress, Werkstudent 20 h/week, availability now for Werkstudent
-  and April 2027 for full time, notice period 4 weeks, Indian student
-  visa with work permit) → halt, do not invent.
+  in progress, full time, available from April 2027, notice period 4
+  weeks, Indian student visa with work permit) → halt, do not invent.
 - **Between roles**: close every application and job-listing tab before
   the next role, wait 20 to 40 seconds. No dead tabs. Rapid succession
   and tab accumulation both trip bot detection.
@@ -321,7 +323,7 @@ Cowork fetches from while searching, alongside the existing sources.
 
 6. Dual write. Append every newly drafted role to applied-log.csv with status drafted. Create the matching Notion row using the schema in the shared invariants section (Company as title, Role, Location, Source, Status drafted, German Level, Date Drafted, Draft Path, Apply Link, Apply Method if known, LinkedIn Profile if known, LinkedIn Message if drafted).
 
-6.5. Submission pass via Claude's built-in browser (per 4 December 2026 rule). Query Notion for every row where Status = `drafted`, sorted oldest-first by Date Drafted (backlog before today's fresh drafts). For each row:
+6.5. Submission pass via Claude's built-in browser (per 4 December 2026 rule). Query Notion for every row where Status = `drafted`, sorted oldest-first by Date Drafted (backlog before today's fresh drafts). Only submit rows that are full time roles drafted under the 4 December 2026 full time only rule. Any older drafted row for a Werkstudent, internship, or thesis role is skipped: leave its Status untouched and list it in the digest as `skipped-not-full-time`. For each eligible row:
 
    a. Open the Apply Link in the built-in browser pane (`preview_start` or `tabs_create` + `navigate`).
 
@@ -329,7 +331,7 @@ Cowork fetches from while searching, alongside the existing sources.
 
    c. Click Easy Apply / Schnelle Bewerbung. Upload drafts/[folder]/CV_Rahul_Rawat.pdf via the DataTransfer injection method (13 Aug 2026 rule); verify input.files[0].name and size match. Upload drafts/[folder]/CoverLetter_Rahul_Rawat.pdf the same way. If CL upload is optional and absent, note in Notes. If upload verification fails, HALT with `halted-upload-rejected`.
 
-   d. Answer structured fields from Rah's profile only: German B1 in progress, Werkstudent 20h/week, availability now for Werkstudent and April 2027 for full time, notice period 4 weeks, Indian student visa with work permit. Salary-required = 15 EUR/hour (or platform equivalent). Salary-optional = blank. Free-text language = deliverable language (DE track = German, EN track = English). If any required field cannot be answered from this list, HALT with `halted-field-unknown`.
+   d. Answer structured fields from Rah's profile only: German B1 in progress, full time, available from April 2027, notice period 4 weeks, Indian student visa with work permit. Salary-required = 46,000 EUR per year, 3,833 EUR per month, or 17 EUR per hour (range: 16 to 17); any other format = HALT with `halted-salary-needed`. Salary-optional = blank. "Do you require visa sponsorship / a work permit?" = No. "Are you allowed to work without sponsorship?" = Yes. Any other visa question = HALT with `halted-field-unknown`. See the 4 December 2026 full time only rule. Free-text language = deliverable language (DE track = German, EN track = English). If any required field cannot be answered from this list, HALT with `halted-field-unknown`.
 
    e. CAPTCHA / 2FA / email or phone verification / "verify you are human" / login wall → HALT with the matching reason code, screenshot, skip to next role. Do NOT solve, do NOT log in.
 
@@ -475,6 +477,49 @@ pass, digest, Gmail draft, commit + push) runs on **Claude Opus 5.5**
 
 ---
 
+## 4 December 2026 rule: full time roles only
+
+Rah's live instruction, 4 Dec 2026: he no longer has time for Werkstudent,
+internship, or thesis work. Search, drafting, and submission now target
+FULL TIME roles only. Exact scope wording lives in master-projects.md,
+Candidate targeting parameters, "Work types, 4 December 2026 narrowing".
+
+- In scope: full time AI Engineer / AI Evaluation roles (per the 26 Aug
+  2026 role rule) at entry, junior, graduate, or unstated seniority, start
+  April 2027 or flexible.
+- Out of scope: Werkstudent, part time, Minijob, every internship or
+  Praktikum (mandatory or voluntary), Masterarbeit / Abschlussarbeit, and
+  senior / lead / principal / staff / head-of roles.
+- CV status line now reads "Available full time from April 2027" /
+  "Vollzeit verfügbar ab April 2027" (build_html.py). Cover letters must
+  not mention Werkstudent hours or 20 hours per week.
+- Salary (set by Rah, 4 Dec 2026, yearly figure changed same day to the
+  minimum EU Blue Card threshold, then rounded by Rah to a clean figure):
+  **46,000 EUR per year** gross, just above the 2026 reduced Blue Card
+  threshold of 45,934.20 EUR for recent graduates and shortage occupations
+  (BMI notice, Federal Gazette, 18 Dec 2025). Per month **3,833 EUR**
+  (46,000 / 12). Per
+  hour **17 EUR** (if the field takes a range, 16 to 17 EUR). The Blue
+  Card threshold is reset every January: from 1 Jan 2027, keep using
+  these figures but put a reminder at the top of every digest asking Rah
+  to update this rule with the 2027 threshold. Do not change the figure on
+  your own. Any
+  other format that cannot be filled from these numbers: halt with
+  `halted-salary-needed`. Optional salary fields stay blank. Never invent
+  any other number. The old 15 EUR/hour Werkstudent figure is retired.
+- Visa (set by Rah, 4 Dec 2026, corrected same day; Rah already holds a
+  visa): "Do you require visa sponsorship?" / "Do you need a work
+  permit?" = **No**. "Are you authorized / allowed to work without
+  sponsorship?" = **Yes**. Any other visa or residence question not
+  covered by these two answers: halt with `halted-field-unknown`.
+- Existing drafted rows for Werkstudent, internship, or thesis roles (Rah,
+  4 Dec 2026: keep as they are): not submitted, not withdrawn, not
+  deleted. They stay `drafted` for Rah's own tracking and appear in the
+  digest as `skipped-not-full-time`.
+- Cowork must not widen scope back on its own judgement.
+
+---
+
 ## 26 August 2026 rule: target roles narrowed to AI Engineer and AI Evaluation
 
 Rah gave this instruction live (not via the scheduled prompt), so it binds
@@ -495,10 +540,9 @@ AI Evaluation only**.
   Business Analyst, Data Scientist, and general Researcher postings,
   unless the posting itself reads squarely as an AI Engineer or AI
   Evaluation role.
-- Master Thesis stays in scope as a **work type** (Masterarbeit /
-  Abschlussarbeit), not as a standalone role category — a Master Thesis
-  posting must still be AI Engineer or AI Evaluation flavored to qualify
-  under this rule.
+- Work types are governed by the 4 December 2026 full time only rule
+  (Master Thesis, Werkstudent, and all internships are out of scope). The
+  role categories above still apply to full time postings.
 - This is a scope narrowing, not a data deletion: the historical
   applied-log.csv and Notion rows for other role categories from before
   26 August 2026 remain untouched and keep their existing Status.
@@ -546,7 +590,7 @@ Columns (both agents must respect exact names):
 - **Apply Link** (URL)
 - **German Level** (select: none, A2, B1, B2, C1, C2)
 - **Date Drafted** (date, set by Cowork)
-- **Date Applied** (date, set by OpenClaw)
+- **Date Applied** (date, set by Cowork after a verified submission)
 - **Draft Path** (text, relative path under drafts/)
 - **Outreach Status** (select: not sent, sent, replied, referred, declined, no reply)
 - **Outreach Sent Date** (date)
