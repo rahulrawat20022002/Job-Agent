@@ -71,6 +71,23 @@ match Notion." Same fact, no jargon.
 
 ---
 
+## 4 December 2026 rule: always reply in English
+
+Rah's live instruction, 4 Dec 2026: every reply to Rah (chat messages,
+digest summaries, Gmail digest drafts, questions, and any other
+explanation) is written in **English**, even when Rah writes in Hindi,
+Hinglish, or any other language. This applies to both live chats and
+scheduled runs.
+
+- This covers communication with Rah only. It does NOT change the
+  language of job deliverables: CVs, cover letters, and application form
+  answers still follow the 20 July 2026 language match rule (posting
+  language = deliverable language, DE track or EN track).
+- The plain language pattern of the 17 September 2026 rule still applies;
+  this rule only fixes the language.
+
+---
+
 ## 4 December 2026 rule: Cowork absorbs platform-native submission via Claude's built-in browser; OpenClaw retired
 
 Rah's decision on 4 Dec 2026: OpenClaw is out of the pipeline. The scheduled
