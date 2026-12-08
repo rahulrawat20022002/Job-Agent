@@ -62,8 +62,15 @@ CONFIGS_07DEC = [
             ],
             "stack": [],
         },
-        # 8 Dec 2026, Rah: collapse both SS Engineers entries to one line each.
-        "ss_collapse": True,
+                "ss_collapse": True,
+        # 8 Dec 2026, Rah: one short line each, kept together on one page.
+        # Facts from master-projects.md project 10.
+        "ss_ft_short": [
+            "Built React components for internal dashboards and employee portals and moved about 8 client screens from AngularJS to React with no production incidents.",
+        ],
+        "ss_intern_short": [
+            "Shipped charts, filters and profile pages under senior code review and wrote tests for my own code.",
+        ],
         "experience_bullets": ERAY_BULLETS_EN,
         "projects": [P_FLIGHT_EN, P_CREDITIQ_EN],
         "research_bullets": DIABETES_BULLETS_EN,

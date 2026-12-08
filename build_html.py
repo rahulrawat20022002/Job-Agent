@@ -439,11 +439,15 @@ def html_cv(cfg):
         # SS Intern capped at 1 bullet. Overridable via cfg for tighter overflow.
         ft_bullets = ft_all[:cfg.get("ss_ft_max_bullets", 2)]
         intern_bullets = intern_all[:cfg.get("ss_intern_max_bullets", 1)]
-        # 8 December 2026: cfg["ss_collapse"] renders both SS entries as
-        # title and dates only, no bullets or Technologies line. Off by default.
+        # 8 December 2026: cfg["ss_collapse"] renders both SS entries with
+        # only the short bullets in cfg["ss_ft_short"] / cfg["ss_intern_short"],
+        # no Technologies line, kept together on one page. Off by default.
         ss_collapse = cfg.get("ss_collapse", False)
         if ss_collapse:
-            ft_bullets, intern_bullets = [], []
+            # Short one line bullets from the role config, if given.
+            ft_bullets = cfg.get("ss_ft_short", [])
+            intern_bullets = cfg.get("ss_intern_short", [])
+        exp_html += ('<div style="page-break-inside: avoid; break-inside: avoid;">' if ss_collapse else "")
         exp_html += (
             _entry_html(
                 ft_dates, "India",
@@ -458,6 +462,8 @@ def html_cv(cfg):
                 ([] if cfg.get("ss_collapse", False) else ["React", "HTML5", "CSS3", "Git", "code review workflow"]),
             )
         )
+        if ss_collapse:
+            exp_html += "</div>"
 
     # Education
     edu_dates_1 = "Apr 2025 to Present" if not is_de else "Apr 2025 bis heute"
@@ -873,7 +879,8 @@ def docx_cv(cfg, path):
         ft_bullets = ft_all[:cfg.get("ss_ft_max_bullets", 2)]
         intern_bullets = intern_all[:cfg.get("ss_intern_max_bullets", 1)]
         if cfg.get("ss_collapse", False):
-            ft_bullets, intern_bullets = [], []
+            ft_bullets = cfg.get("ss_ft_short", [])
+            intern_bullets = cfg.get("ss_intern_short", [])
         _add_entry(
             doc, ft_dates, "India",
             "SS Engineers and Contractors", "Junior Associate Software Developer",
