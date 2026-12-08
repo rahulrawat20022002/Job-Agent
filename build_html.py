@@ -439,18 +439,23 @@ def html_cv(cfg):
         # SS Intern capped at 1 bullet. Overridable via cfg for tighter overflow.
         ft_bullets = ft_all[:cfg.get("ss_ft_max_bullets", 2)]
         intern_bullets = intern_all[:cfg.get("ss_intern_max_bullets", 1)]
+        # 8 December 2026: cfg["ss_collapse"] renders both SS entries as
+        # title and dates only, no bullets or Technologies line. Off by default.
+        ss_collapse = cfg.get("ss_collapse", False)
+        if ss_collapse:
+            ft_bullets, intern_bullets = [], []
         exp_html += (
             _entry_html(
                 ft_dates, "India",
                 "SS Engineers and Contractors", ft_title,
                 ft_bullets,
-                ["React", "module federation", "Playwright", "AngularJS", "HTML5", "CSS3"],
+                ([] if cfg.get("ss_collapse", False) else ["React", "module federation", "Playwright", "AngularJS", "HTML5", "CSS3"]),
             )
             + _entry_html(
                 intern_dates, "India",
                 "SS Engineers and Contractors", intern_title,
                 intern_bullets,
-                ["React", "HTML5", "CSS3", "Git", "code review workflow"],
+                ([] if cfg.get("ss_collapse", False) else ["React", "HTML5", "CSS3", "Git", "code review workflow"]),
             )
         )
 
@@ -867,17 +872,19 @@ def docx_cv(cfg, path):
         # SS Intern capped at 1 bullet. Overridable via cfg for tighter overflow.
         ft_bullets = ft_all[:cfg.get("ss_ft_max_bullets", 2)]
         intern_bullets = intern_all[:cfg.get("ss_intern_max_bullets", 1)]
+        if cfg.get("ss_collapse", False):
+            ft_bullets, intern_bullets = [], []
         _add_entry(
             doc, ft_dates, "India",
             "SS Engineers and Contractors", "Junior Associate Software Developer",
             ft_bullets,
-            ["React", "module federation", "Playwright", "AngularJS", "HTML5", "CSS3"],
+            ([] if cfg.get("ss_collapse", False) else ["React", "module federation", "Playwright", "AngularJS", "HTML5", "CSS3"]),
         )
         _add_entry(
             doc, intern_dates, "India",
             "SS Engineers and Contractors", "Front End Developer Intern",
             intern_bullets,
-            ["React", "HTML5", "CSS3", "Git", "code review workflow"],
+            ([] if cfg.get("ss_collapse", False) else ["React", "HTML5", "CSS3", "Git", "code review workflow"]),
         )
 
     # Education, placed right after Experience per ATS-clean section order

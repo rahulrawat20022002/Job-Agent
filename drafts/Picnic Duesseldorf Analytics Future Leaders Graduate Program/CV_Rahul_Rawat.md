@@ -6,7 +6,7 @@ Master's student in Data Science and Analytics at SRH Heidelberg, GPA 1.9, who b
 
 ### Experience
 
-**Picnic**, Shopper, Current role
+**Picnic**, Shopper, Dec 2025 to Present
 
 * Manage the order flow in the Picnic hub, picking customer items from the shelves into the picking cart.
 * Check the quality of every item and handle it safely before it goes into a customer order.

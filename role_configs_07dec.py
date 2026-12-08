@@ -48,12 +48,12 @@ CONFIGS_07DEC = [
         "cl_date": "7 December 2026",
         "cl_subject": "Analytics, Future Leaders Graduate Program in Duesseldorf",
         "profile": "Master's student in Data Science and Analytics at SRH Heidelberg, GPA 1.9, who builds the solution end to end instead of stopping at the slide. I currently work at Picnic as a Shopper, so I know your order flow from the hub floor. At eRay GmbH I owned a lake water quality forecast, traced false predictions to their root cause and reached R squared 0.86. I have also built a cloud pipeline in Python, SQL, BigQuery, dbt and Airflow over 128 thousand records that refreshes itself every 15 minutes.",
-        # Current job, added 8 Dec 2026 at Rah's live instruction. Start
-        # date and hub city not yet given by Rah, so dates read "Current role".
+        # Current job, added 8 Dec 2026 at Rah's live instruction; Rah gave
+        # the start date 1 December 2025, still employed. Hub city not given.
         "current_experience": {
             "company": "Picnic",
             "title": "Shopper",
-            "dates": "Current role",
+            "dates": "Dec 2025 to Present",
             "place": "",
             "bullets": [
                 "Manage the order flow in the Picnic hub, picking customer items from the shelves into the picking cart.",
@@ -62,6 +62,8 @@ CONFIGS_07DEC = [
             ],
             "stack": [],
         },
+        # 8 Dec 2026, Rah: collapse both SS Engineers entries to one line each.
+        "ss_collapse": True,
         "experience_bullets": ERAY_BULLETS_EN,
         "projects": [P_FLIGHT_EN, P_CREDITIQ_EN],
         "research_bullets": DIABETES_BULLETS_EN,
