@@ -409,7 +409,16 @@ def html_cv(cfg):
     # 19 August 2026 rule: eRay bullets participate in the overflow ladder;
     # default cap is 3 (down from unbounded 4). Ladder can drop to 2.
     eray_bullets = cfg["experience_bullets"][:cfg.get("eray_max_bullets", 3)]
-    exp_html = _entry_html(
+    # 8 December 2026: optional current job entry, rendered above eRay only
+    # when a role config sets cfg["current_experience"]. Off by default.
+    cur = cfg.get("current_experience")
+    cur_html = ""
+    if cur:
+        cur_html = _entry_html(
+            cur["dates"], cur.get("place", ""), cur["company"], cur["title"],
+            cur["bullets"], cur.get("stack", []),
+        )
+    exp_html = cur_html + _entry_html(
         exp_dates, exp_place,
         "eRay GmbH", "Data Scientist",
         eray_bullets,
@@ -430,20 +439,31 @@ def html_cv(cfg):
         # SS Intern capped at 1 bullet. Overridable via cfg for tighter overflow.
         ft_bullets = ft_all[:cfg.get("ss_ft_max_bullets", 2)]
         intern_bullets = intern_all[:cfg.get("ss_intern_max_bullets", 1)]
+        # 8 December 2026: cfg["ss_collapse"] renders both SS entries with
+        # only the short bullets in cfg["ss_ft_short"] / cfg["ss_intern_short"],
+        # no Technologies line, kept together on one page. Off by default.
+        ss_collapse = cfg.get("ss_collapse", False)
+        if ss_collapse:
+            # Short one line bullets from the role config, if given.
+            ft_bullets = cfg.get("ss_ft_short", [])
+            intern_bullets = cfg.get("ss_intern_short", [])
+        exp_html += ('<div style="page-break-inside: avoid; break-inside: avoid;">' if ss_collapse else "")
         exp_html += (
             _entry_html(
                 ft_dates, "India",
                 "SS Engineers and Contractors", ft_title,
                 ft_bullets,
-                ["React", "module federation", "Playwright", "AngularJS", "HTML5", "CSS3"],
+                ([] if cfg.get("ss_collapse", False) else ["React", "module federation", "Playwright", "AngularJS", "HTML5", "CSS3"]),
             )
             + _entry_html(
                 intern_dates, "India",
                 "SS Engineers and Contractors", intern_title,
                 intern_bullets,
-                ["React", "HTML5", "CSS3", "Git", "code review workflow"],
+                ([] if cfg.get("ss_collapse", False) else ["React", "HTML5", "CSS3", "Git", "code review workflow"]),
             )
         )
+        if ss_collapse:
+            exp_html += "</div>"
 
     # Education
     edu_dates_1 = "Apr 2025 to Present" if not is_de else "Apr 2025 bis heute"
@@ -833,6 +853,12 @@ def docx_cv(cfg, path):
     _add_section_heading(doc, hdr["experience"])
     exp_dates = "Oct 2025 to Mar 2026" if not is_de else "Okt 2025 bis Mrz 2026"
     eray_bullets_docx = cfg["experience_bullets"][:cfg.get("eray_max_bullets", 3)]
+    cur = cfg.get("current_experience")
+    if cur:
+        _add_entry(
+            doc, cur["dates"], cur.get("place", ""), cur["company"], cur["title"],
+            cur["bullets"], cur.get("stack", []),
+        )
     _add_entry(
         doc, exp_dates, "Heidelberg",
         "eRay GmbH", "Data Scientist",
@@ -852,17 +878,20 @@ def docx_cv(cfg, path):
         # SS Intern capped at 1 bullet. Overridable via cfg for tighter overflow.
         ft_bullets = ft_all[:cfg.get("ss_ft_max_bullets", 2)]
         intern_bullets = intern_all[:cfg.get("ss_intern_max_bullets", 1)]
+        if cfg.get("ss_collapse", False):
+            ft_bullets = cfg.get("ss_ft_short", [])
+            intern_bullets = cfg.get("ss_intern_short", [])
         _add_entry(
             doc, ft_dates, "India",
             "SS Engineers and Contractors", "Junior Associate Software Developer",
             ft_bullets,
-            ["React", "module federation", "Playwright", "AngularJS", "HTML5", "CSS3"],
+            ([] if cfg.get("ss_collapse", False) else ["React", "module federation", "Playwright", "AngularJS", "HTML5", "CSS3"]),
         )
         _add_entry(
             doc, intern_dates, "India",
             "SS Engineers and Contractors", "Front End Developer Intern",
             intern_bullets,
-            ["React", "HTML5", "CSS3", "Git", "code review workflow"],
+            ([] if cfg.get("ss_collapse", False) else ["React", "HTML5", "CSS3", "Git", "code review workflow"]),
         )
 
     # Education, placed right after Experience per ATS-clean section order
@@ -1200,8 +1229,13 @@ def build_role(cfg):
     except Exception as e:
         print(f"  CL PDF fail for {cfg['folder']}: {e}")
 
+    cur = cfg.get("current_experience")
+    cur_md = ""
+    if cur:
+        cur_md = (f"**{cur['company']}**, {cur['title']}, {cur['dates']}\n\n"
+                  + "\n".join(f"* {x}" for x in cur["bullets"]) + "\n\n")
     md_cv = (
-        f"# Rahul Rawat\n\n## {cfg['role_strip']}\n\n{cfg['profile']}\n\n### Experience\n\n**eRay GmbH**, Data Scientist, Oct 2025 to Mar 2026\n\n"
+        f"# Rahul Rawat\n\n## {cfg['role_strip']}\n\n{cfg['profile']}\n\n### Experience\n\n" + cur_md + f"**eRay GmbH**, Data Scientist, Oct 2025 to Mar 2026\n\n"
         + "\n".join(f"* {b}" for b in cfg["experience_bullets"])
         + "\n"
     )
