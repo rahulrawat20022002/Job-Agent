@@ -2,9 +2,15 @@
 
 ## Analytics, Future Leaders Graduate Program
 
-Master's student in Data Science and Analytics at SRH Heidelberg, GPA 1.9, who builds the solution end to end instead of stopping at the slide. At eRay GmbH I owned a lake water quality forecast, traced false predictions to their root cause and reached R squared 0.86. I have also built a cloud pipeline in Python, SQL, BigQuery, dbt and Airflow over 128 thousand records that refreshes itself every 15 minutes.
+Master's student in Data Science and Analytics at SRH Heidelberg, GPA 1.9, who builds the solution end to end instead of stopping at the slide. I currently work at Picnic as a Shopper, so I know your order flow from the hub floor. At eRay GmbH I owned a lake water quality forecast, traced false predictions to their root cause and reached R squared 0.86. I have also built a cloud pipeline in Python, SQL, BigQuery, dbt and Airflow over 128 thousand records that refreshes itself every 15 minutes.
 
 ### Experience
+
+**Picnic**, Shopper, Current role
+
+* Manage the order flow in the Picnic hub, picking customer items from the shelves into the picking cart.
+* Check the quality of every item and handle it safely before it goes into a customer order.
+* Raise stock alerts and slot shelves so items stay in the right place and ready for the next picks.
 
 **eRay GmbH**, Data Scientist, Oct 2025 to Mar 2026
 

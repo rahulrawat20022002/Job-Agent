@@ -409,7 +409,16 @@ def html_cv(cfg):
     # 19 August 2026 rule: eRay bullets participate in the overflow ladder;
     # default cap is 3 (down from unbounded 4). Ladder can drop to 2.
     eray_bullets = cfg["experience_bullets"][:cfg.get("eray_max_bullets", 3)]
-    exp_html = _entry_html(
+    # 8 December 2026: optional current job entry, rendered above eRay only
+    # when a role config sets cfg["current_experience"]. Off by default.
+    cur = cfg.get("current_experience")
+    cur_html = ""
+    if cur:
+        cur_html = _entry_html(
+            cur["dates"], cur.get("place", ""), cur["company"], cur["title"],
+            cur["bullets"], cur.get("stack", []),
+        )
+    exp_html = cur_html + _entry_html(
         exp_dates, exp_place,
         "eRay GmbH", "Data Scientist",
         eray_bullets,
@@ -833,6 +842,12 @@ def docx_cv(cfg, path):
     _add_section_heading(doc, hdr["experience"])
     exp_dates = "Oct 2025 to Mar 2026" if not is_de else "Okt 2025 bis Mrz 2026"
     eray_bullets_docx = cfg["experience_bullets"][:cfg.get("eray_max_bullets", 3)]
+    cur = cfg.get("current_experience")
+    if cur:
+        _add_entry(
+            doc, cur["dates"], cur.get("place", ""), cur["company"], cur["title"],
+            cur["bullets"], cur.get("stack", []),
+        )
     _add_entry(
         doc, exp_dates, "Heidelberg",
         "eRay GmbH", "Data Scientist",
@@ -1200,8 +1215,13 @@ def build_role(cfg):
     except Exception as e:
         print(f"  CL PDF fail for {cfg['folder']}: {e}")
 
+    cur = cfg.get("current_experience")
+    cur_md = ""
+    if cur:
+        cur_md = (f"**{cur['company']}**, {cur['title']}, {cur['dates']}\n\n"
+                  + "\n".join(f"* {x}" for x in cur["bullets"]) + "\n\n")
     md_cv = (
-        f"# Rahul Rawat\n\n## {cfg['role_strip']}\n\n{cfg['profile']}\n\n### Experience\n\n**eRay GmbH**, Data Scientist, Oct 2025 to Mar 2026\n\n"
+        f"# Rahul Rawat\n\n## {cfg['role_strip']}\n\n{cfg['profile']}\n\n### Experience\n\n" + cur_md + f"**eRay GmbH**, Data Scientist, Oct 2025 to Mar 2026\n\n"
         + "\n".join(f"* {b}" for b in cfg["experience_bullets"])
         + "\n"
     )

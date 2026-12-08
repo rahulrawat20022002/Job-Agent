@@ -11,7 +11,7 @@ Hiring Team
 
 Dear Hiring Team,
 
-I am writing to apply for the Analytics, Future Leaders Graduate Program at Picnic in Duesseldorf. I am completing my Master's in Data Science and Analytics at SRH Heidelberg with a GPA of 1.9 and will be available full time from April 2027. What draws me to Picnic is the promise in your posting: own a real part of the business from day one and build the solution yourself rather than only presenting it.
+I am writing to apply for the Analytics, Future Leaders Graduate Program at Picnic in Duesseldorf. I am completing my Master's in Data Science and Analytics at SRH Heidelberg with a GPA of 1.9 and will be available full time from April 2027. I already work at Picnic as a Shopper, picking orders, checking item quality, raising stock alerts and slotting shelves, so I see every day how much the hub depends on good data. What draws me to this program is the promise in your posting: own a real part of the business from day one and build the solution yourself rather than only presenting it.
 
 That is how I have worked so far. In a six month collaboration with eRay GmbH I owned a forecasting pipeline for four lake water quality indicators. When the model kept producing impossible values, I did not just tune it harder; I dug into the water chemistry with the project team, set realistic limits, removed unreliable sensors and compared six models before choosing CatBoost. The forecasts reached R squared 0.86 on dissolved oxygen and 0.81 on pH. Demand forecasting in your Logistics domain is a problem of the same shape: noisy real world data where the business needs numbers it can trust.
 
