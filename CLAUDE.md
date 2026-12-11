@@ -237,6 +237,8 @@ dated rules or existing role_configs.
    `LangChain`, `PyTorch` removed as they are not evidenced in any
    project bullet (keyword stuffing violates invariant #3).
 9. **Positioning tag under the name is a pitch, not the posting title.**
+   (Format tightened by the 11 December 2026 headline rule below: the tag
+   must now carry real numbers.)
    Author `cfg['tag']` per role, e.g.
    `Data Science Master's Student | RAG Evaluation & Credit Fairness | Python + LangGraph`
    for agentic-AI roles, or
@@ -254,6 +256,45 @@ dated rules or existing role_configs.
     `toward B2`, `Databricks`, `Delta Lake`, `LangChain`, `PyTorch`
     banned strings and the 2/3 page requirement still apply and are
     enforced by the build.
+
+---
+
+## 11 December 2026 rule: CV headline carries real numbers
+
+Rah's live instruction, 11 Dec 2026, after a recruiter post showing that a
+headline should prove value at a glance ("Sales Manager | 10+ Years in B2B
+Sales | Generated $3M in Annual Revenue | Led a Team of 15"). This
+tightens rule 9 of the 19 August 2026 CV content rules: the positioning
+tag under the name (`cfg['tag']`) must now follow this format on every
+new CV, EN and DE track.
+
+**Format:** `Who I am | Proof with a number | Proof with a number | Proof`
+
+- **Part 1, who:** `Data Science Master's Student` (DE: `Masterstudent
+  Data Science`), optionally with `, GPA 1.9`.
+- **Parts 2 to 4, proof:** results with real numbers that match the
+  posting, picked from master-projects.md. Every number must appear there
+  word for word in meaning. Never invent, round up, or add "years of
+  experience" claims.
+- **Length:** 3 or 4 parts total, must fit in 2 lines on the CV.
+- **Style:** separator ` | `. No hyphens or dashes, no parentheses (19
+  August 2026 rule 1 and 2 still apply).
+- **Tailor per role.** Pick the proofs that match the posting, not a
+  fixed line.
+
+**Approved examples (11 Dec 2026):**
+- AI Engineer / AI Evaluation: `Data Science Master's Student | LLM as
+  Judge Evaluation on 5 Dimensions | Forecasts at R² 0.86 | Credit
+  Fairness 0.79 to 0.88`
+- Analytics: `Data Science Master's Student, GPA 1.9 | Forecasts at R²
+  0.86 | 128K Record Data Pipelines`
+
+Proof bank from master-projects.md (use only these or other numbers
+stated there): R² 0.86 dissolved oxygen / 0.81 pH (eRay); LLM as Judge on
+5 dimensions, 9 eval metrics, EN and DE (Multi Agent RAG); fairness ratio
+0.79 to 0.88, false rejections 44 to 16.7 percent, 100 percent branch
+test coverage (CreditIQ); 128 thousand records, refresh every 15 minutes
+(Flight pipeline); GPA 1.9; USAII Global AI Hackathon 2026 Finalist.
 
 ---
 
