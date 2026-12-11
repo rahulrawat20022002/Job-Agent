@@ -291,15 +291,19 @@ new CV, EN and DE track.
 - **Tailor per role.** Pick the proofs that match the posting, not a
   fixed line.
 
-**Approved examples (11 Dec 2026, plain language version):**
+**Approved examples (11 Dec 2026, plain language version, both tested
+to fit 2 lines):**
 - AI Engineer / AI Evaluation: `Data Science Master's Student | Built
   LLM as Judge to Score AI Answers | Cut Wrongful Loan Rejections from
-  44% to 16.7% | Industry Forecasting with eRay GmbH`
+  44% to 16.7% | Industry Forecasts Explaining up to 86% of Data
+  Variation`
 - Analytics: `Data Science Master's Student, GPA 1.9 | Industry
-  Forecasting with eRay GmbH | Data Pipelines over 128,000 Records`
+  Forecasts Explaining up to 86% of Data Variation | Data Pipelines over
+  128,000 Records`
 
-Plain language proof bank from master-projects.md: Industry Forecasting
-with eRay GmbH; Built LLM as Judge to Score AI Answers, on 5 quality
+Plain language proof bank from master-projects.md: Industry Forecasts
+Explaining up to 86% of Data Variation (eRay, plain form of R² 0.86;
+say "up to" because pH was 0.81; never "86% accurate"); Built LLM as Judge to Score AI Answers, on 5 quality
 dimensions, English and German; Cut Wrongful Loan Rejections from 44% to
 16.7% (CreditIQ); Data Pipelines over 128,000 Records, refreshed every
 15 minutes (Flight pipeline); GPA 1.9; USAII Global AI Hackathon 2026
