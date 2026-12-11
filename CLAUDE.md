@@ -268,33 +268,44 @@ tightens rule 9 of the 19 August 2026 CV content rules: the positioning
 tag under the name (`cfg['tag']`) must now follow this format on every
 new CV, EN and DE track.
 
-**Format:** `Who I am | Proof with a number | Proof with a number | Proof`
+**Format:** `Who I am | Proof | Proof | Proof`
 
 - **Part 1, who:** `Data Science Master's Student` (DE: `Masterstudent
   Data Science`), optionally with `, GPA 1.9`.
-- **Parts 2 to 4, proof:** results with real numbers that match the
-  posting, picked from master-projects.md. Every number must appear there
-  word for word in meaning. Never invent, round up, or add "years of
-  experience" claims.
+- **Parts 2 to 4, proof:** results that match the posting, picked from
+  master-projects.md. At least two parts carry a real number. Every
+  number must appear in master-projects.md; never invent, round up, or
+  add "years of experience" claims.
+- **Plain language for HR (Rah, 11 Dec 2026):** the headline is read
+  first by non technical recruiters, so every part must make sense to
+  them in one read. No statistics jargon such as R², MRR, nDCG, or
+  Disparate Impact ratio in the headline; keep those technical numbers
+  in the bullets below, where technical reviewers read them. Never
+  translate a technical metric into a claim it does not support, for
+  example R² 0.86 is NOT "86 percent accurate".
+- **Keep search keywords:** a well known keyword such as `LLM as Judge`
+  may stay if a few plain words explain it right after it.
 - **Length:** 3 or 4 parts total, must fit in 2 lines on the CV.
 - **Style:** separator ` | `. No hyphens or dashes, no parentheses (19
   August 2026 rule 1 and 2 still apply).
 - **Tailor per role.** Pick the proofs that match the posting, not a
   fixed line.
 
-**Approved examples (11 Dec 2026):**
-- AI Engineer / AI Evaluation: `Data Science Master's Student | LLM as
-  Judge Evaluation on 5 Dimensions | Forecasts at R² 0.86 | Credit
-  Fairness 0.79 to 0.88`
-- Analytics: `Data Science Master's Student, GPA 1.9 | Forecasts at R²
-  0.86 | 128K Record Data Pipelines`
+**Approved examples (11 Dec 2026, plain language version):**
+- AI Engineer / AI Evaluation: `Data Science Master's Student | Built
+  LLM as Judge to Score AI Answers | Cut Wrongful Loan Rejections from
+  44% to 16.7% | Industry Forecasting with eRay GmbH`
+- Analytics: `Data Science Master's Student, GPA 1.9 | Industry
+  Forecasting with eRay GmbH | Data Pipelines over 128,000 Records`
 
-Proof bank from master-projects.md (use only these or other numbers
-stated there): R² 0.86 dissolved oxygen / 0.81 pH (eRay); LLM as Judge on
-5 dimensions, 9 eval metrics, EN and DE (Multi Agent RAG); fairness ratio
-0.79 to 0.88, false rejections 44 to 16.7 percent, 100 percent branch
-test coverage (CreditIQ); 128 thousand records, refresh every 15 minutes
-(Flight pipeline); GPA 1.9; USAII Global AI Hackathon 2026 Finalist.
+Plain language proof bank from master-projects.md: Industry Forecasting
+with eRay GmbH; Built LLM as Judge to Score AI Answers, on 5 quality
+dimensions, English and German; Cut Wrongful Loan Rejections from 44% to
+16.7% (CreditIQ); Data Pipelines over 128,000 Records, refreshed every
+15 minutes (Flight pipeline); GPA 1.9; USAII Global AI Hackathon 2026
+Finalist. Technical numbers for the bullets only: R² 0.86 dissolved
+oxygen and 0.81 pH (eRay); fairness ratio 0.79 to 0.88 and 100 percent
+branch test coverage (CreditIQ); 9 eval metrics (Multi Agent RAG).
 
 ---
 
